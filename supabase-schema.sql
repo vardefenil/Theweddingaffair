@@ -15,6 +15,9 @@ create table if not exists public.inquiries (
 
 alter table public.inquiries enable row level security;
 
+grant usage on schema public to service_role;
+grant all on table public.inquiries to service_role;
+
 -- Only service_role (your Next.js API route) can insert/read by default
 create policy "Allow service role full access"
   on public.inquiries
